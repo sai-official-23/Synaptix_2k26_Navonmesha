@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillMatchX – Sign In</title>
+  <meta name="description" content="Sign in or create an account to access SkillMatchX, the explainable AI-based internship matching platform." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 800px) {
+      .login-page { grid-template-columns: 1fr; }
+      .login-hero  { display: none; }
+    }
+
+    /* Hero Panel */
+    .login-hero {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      padding: var(--space-3xl) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-noise {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(79,110,247,0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 20%, rgba(45,212,191,0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-3xl);
+    }
+    .hero-logo-box {
+      width: 36px;
+      height: 36px;
+      background: var(--brand);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #fff;
+      font-weight: 800;
+    }
+    .hero-tagline {
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: var(--space-lg);
+    }
+    .hero-tagline .hl { color: var(--text-brand); }
+    .hero-sub {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 380px;
+      margin-bottom: var(--space-2xl);
+    }
+    .hero-features { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .hero-feat {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+    .hero-feat-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      border: 1px solid rgba(79,110,247,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    /* Form Panel */
+    .login-form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xl);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+    }
+    .login-heading {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .login-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-bottom: var(--space-xl);
+    }
+    .form-fields { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-xl); }
+
+    /* Tab underline indicator */
+    .tab-indicator {
+      height: 2px;
+      background: var(--brand);
+      border-radius: 1px;
+      transition: transform var(--dur-mid) var(--ease);
+      margin-top: 3px;
+    }
+
+    .signup-fields { display: none; }
+    .signup-fields.visible { display: contents; }
+
+    .auth-switch {
+      text-align: center;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-top: var(--space-lg);
+    }
+    .auth-switch a { color: var(--text-brand); font-weight: 500; cursor: pointer; }
+
+    /* Trust badges */
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      justify-content: center;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+  </style>
+</head>
+<body>
+<div class="login-page">
+
+  <!-- ── Hero Panel ── -->
+  <div class="login-hero">
+    <div class="hero-noise"></div>
+    <div class="hero-logo">
+      <div class="hero-logo-box">S</div>
+      SkillMatch<span style="color:var(--brand)">X</span>
+    </div>
+    <h1 class="hero-tagline">
+      AI-Powered<br>
+      <span class="hl">Internship</span><br>
+      Matching
+    </h1>
+    <p class="hero-sub">
+      Transparent, explainable, and fair. Our AI evaluates skills, projects, and potential to create data-driven matches.
+    </p>
+    <div class="hero-features">
+      <div class="hero-feat">
+        <div class="hero-feat-dot">✓</div>
+        <span>Explainable AI Scoring</span>
+      </div>
+      <div class="hero-feat">
+        <div class="hero-feat-dot">✓</div>
+        <span>Skill Gap Analysis</span>
+      </div>
+      <div class="hero-feat">
+        <div class="hero-feat-dot">✓</div>
+        <span>Fair &amp; Unbiased Matching</span>
+      </div>
+      <div class="hero-feat">
+        <div class="hero-feat-dot">✓</div>
+        <span>Transparent Formula Display</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Form Panel ── -->
+  <div class="login-form-panel">
+    <div class="login-card fade-in">
+
+      <div class="login-heading">Welcome back</div>
+      <div class="login-sub">Sign in to your account</div>
+
+      <!-- Role Toggle -->
+      <div class="toggle-group" role="tablist" aria-label="Role selection">
+        <button id="btn-candidate" class="toggle-btn active" data-role="candidate" onclick="setRole('candidate')">
+          🎓 Candidate
+        </button>
+        <button id="btn-recruiter" class="toggle-btn" data-role="recruiter" onclick="setRole('recruiter')">
+          🏢 Recruiter
+        </button>
+      </div>
+
+      <!-- Auth Mode Tabs -->
+      <div style="display:flex;gap:var(--space-lg);margin-top:var(--space-xl);">
+        <button id="tab-login" class="btn-ghost" style="padding:4px 0;font-size:var(--text-sm);font-weight:600;color:var(--text-primary);border-bottom:2px solid var(--brand);" onclick="switchMode('login')">Sign In</button>
+        <button id="tab-signup" class="btn-ghost" style="padding:4px 0;font-size:var(--text-sm);font-weight:500;color:var(--text-muted);border-bottom:2px solid transparent;" onclick="switchMode('signup')">Create Account</button>
+      </div>
+
+      <!-- Form -->
+      <form onsubmit="handleAuth(event)">
+        <div class="form-fields">
+          <!-- Signup-only fields -->
+          <div class="form-group signup-field" id="sf-name" style="display:none;">
+            <label class="form-label">Full Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" class="form-input form-input--icon" placeholder="Aanya Sharma" />
+            </div>
+          </div>
+          <div class="form-group signup-field" id="sf-institution" style="display:none;">
+            <label class="form-label">Institution / University</label>
+            <div class="input-wrap">
+              <span class="input-icon">🏛</span>
+              <input type="text" class="form-input form-input--icon" placeholder="IIT Bombay" />
+            </div>
+          </div>
+
+          <!-- Common fields -->
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉</span>
+              <input type="email" class="form-input form-input--icon" placeholder="you@university.edu" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input id="password-input" type="password" class="form-input form-input--icon" placeholder="••••••••" required style="padding-right:42px;" />
+              <span id="pwd-toggle" class="input-icon-right" title="Toggle visibility">👁</span>
+            </div>
+          </div>
+          <div id="sf-confirm" style="display:none;" class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" class="form-input form-input--icon" placeholder="••••••••" />
+            </div>
+          </div>
+
+          <!-- Forgot password (login only) -->
+          <div id="forgot-row" style="display:flex;justify-content:flex-end;margin-top:-4px;">
+            <a href="#" style="font-size:var(--text-xs);color:var(--text-muted);">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:4px;">
+            <span id="auth-btn-text">Sign In</span>
+            <span>→</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="divider-text" style="margin: var(--space-lg) 0; font-size: 11px;">OR CONTINUE WITH</div>
+
+      <div style="display:flex;gap:var(--space-sm);">
+        <button class="btn btn-secondary btn-full" style="gap:6px;">
+          <span>🌐</span> Google
+        </button>
+        <button class="btn btn-secondary btn-full" style="gap:6px;">
+          <span>💼</span> LinkedIn
+        </button>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-item"><div class="trust-dot"></div> SSL Encrypted</div>
+        <div class="trust-item"><div class="trust-dot"></div> GDPR Compliant</div>
+        <div class="trust-item"><div class="trust-dot"></div> SOC 2</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+  let activeRole = 'candidate';
+
+  function setRole(role) {
+    activeRole = role;
+    document.getElementById('btn-candidate').classList.toggle('active', role === 'candidate');
+    document.getElementById('btn-recruiter').classList.toggle('active', role === 'recruiter');
+  }
+
+  let authMode = 'login';
+  function switchMode(mode) {
+    authMode = mode;
+    const isSignup = mode === 'signup';
+
+    // Tabs styling
+    const tLogin  = document.getElementById('tab-login');
+    const tSignup = document.getElementById('tab-signup');
+    tLogin.style.color  = isSignup ? 'var(--text-muted)' : 'var(--text-primary)';
+    tLogin.style.borderBottomColor  = isSignup ? 'transparent' : 'var(--brand)';
+    tLogin.style.fontWeight = isSignup ? '500' : '600';
+    tSignup.style.color = isSignup ? 'var(--text-primary)' : 'var(--text-muted)';
+    tSignup.style.borderBottomColor = isSignup ? 'var(--brand)' : 'transparent';
+    tSignup.style.fontWeight = isSignup ? '600' : '500';
+
+    // Toggle extra fields
+    ['sf-name','sf-institution','sf-confirm'].forEach(id => {
+      document.getElementById(id).style.display = isSignup ? 'flex' : 'none';
+    });
+    document.getElementById('forgot-row').style.display = isSignup ? 'none' : 'flex';
+    document.getElementById('auth-btn-text').textContent = isSignup ? 'Create Account' : 'Sign In';
+  }
+
+  function handleAuth(e) {
+    e.preventDefault();
+    if (activeRole === 'recruiter') {
+      window.location.href = 'results.html';
+    } else {
+      window.location.href = 'bio.html';
+    }
+  }
+</script>
+</body>
+</html>
